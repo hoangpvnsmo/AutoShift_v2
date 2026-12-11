@@ -91,7 +91,7 @@
   "docs/ARCHITECTURE.md": "c0f700223aa40586479b3b215f842967d545f23fa3d345d9051467303918403c",
   "docs/OBJECTIVES.md": "c6e255239dead940dba8bfc278d24dbdf5622d147a1835a9ac085417b7b54df0",
   "docs/VALIDATION.md": "12a59512a4c1c784ae67802f0caead77e15155533e06b08046ab8c6ade26cb60",
-  "docs/WEB.md": "1f41ffdd0bbb96b393ecf5284673f1bc3f2324d1cef7ff918121e20ae7039a04",
+  "docs/WEB.md": "423a075ac8cbab178b5555889b21d8734f797e15907e625b9937739147271d9b",
   "frontend/index.html": "c977434dbcda104e53dd6924f966ae96671db8dae597743bf291ed6d0fbecdd8",
   "frontend/package-lock.json": "d8ec492e3250760eb54d2d9ca8f83d7c1712afaeeb00637ee4f4937198b0db8e",
   "frontend/package.json": "b54b8609e00d86980ada41cb51d9509af7b5334934187faa508a3925cbef34d8",
@@ -131,7 +131,7 @@
   "run_web.py": "f1d33402c648ccd3db1f3c097173e0fabb0d5775ba5220814c297962158790cb",
   "run_year_balance.py": "324fe623492253261c364c8acee7e4c8592fa12262e5f0642b625e6e988dfa80",
   "settings.py": "cddb61fcfc63ce9181f97d925829e7b2e406d48f22f6ac94ca44bbd0bec1ec01",
-  "setup_web.py": "1d2d121e01727f4c6ba4805c594530f247510f4eab9671d5d48ade04114a73b2",
+  "setup_web.py": "4d81b7bec3bea84228d4d23f30e6d514a76ab8c7317c811a8a73c6cc049b4149",
   "start_web.cmd": "3a04f496d9f3de4071ca51b3247ba36a138d9040cf9f50009e51b11c8532847c",
   "tests/fixtures/january_valid.json": "69f2977255b25c6c7c45849dab9c206643c3e72e16059cd99433bf8ebc28b687",
   "tests/run_scenarios.py": "870009e858862bb6a4533ab07634b2e3a7ad67482e7a5c29192655d41025ca4d",
@@ -149,5 +149,6 @@
   "tests/test_web_frontend.py": "e5bd91f92e497982f570d3005fce4f0f95264478ae11e2d155a191e29c30e224",
   "tests/test_web_launcher.py": "07111c6f29f6db94cccf33c163423ac817f3f1605b49a6674e95b77330d6e637",
   "tests/test_web_official.py": "14057d5199b6eee1033ba38657ceafa962099dbb407cabc58e4c9aef6868ab41",
+  "tests/test_web_setup.py": "3ca0644143619e4f7f2d73e1337af4f5ae29416afefb64b821369326e103cf5b",
   "tests/test_year_balance.py": "8c6727e3cf8594202c4b3f77073dca1b5964a8ac86dcc047b448ff2d847d3e9f"
 }

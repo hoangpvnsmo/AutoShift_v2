@@ -39,6 +39,12 @@ lại. Không mở hai server cùng một CSDL web.
 `setup_web.py` cũng nhận Node portable trong `.tools/`. Không thay Execution Policy
 của Windows. Nếu chỉ sửa giao diện: `python setup_web.py --build-only`.
 
+Nếu vừa cài Node nhưng VS Code chưa nhận lệnh `node`, script còn dò trực tiếp
+thư mục cài đặt Windows (`Program Files/nodejs` hoặc `LocalAppData/Programs/nodejs`).
+Chạy lại `python setup_web.py`; dòng `Using Node.js` cho biết bản Node được dùng.
+Nếu vẫn không tìm thấy, kiểm tra đã cài chương trình Node.js trên máy và đóng hẳn
+VS Code rồi mở lại để nhận PATH mới.
+
 ## Ba loại lịch
 
 | Loại | Ý nghĩa |
