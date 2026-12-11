@@ -1,0 +1,13 @@
+{
+  "year": 2027,
+  "source": "User-approved scheduling calendar; one HOLIDAY category",
+  "groups": [
+    {"id":"H01","name":"Tết Dương lịch","start":"2027-01-01","end":"2027-01-03"},
+    {"id":"H02","name":"Tết Nguyên đán","start":"2027-02-04","end":"2027-02-10"},
+    {"id":"H03","name":"Giỗ Tổ Hùng Vương","start":"2027-04-16","end":"2027-04-18"},
+    {"id":"H04","name":"30/4 và 1/5","start":"2027-04-30","end":"2027-05-03"},
+    {"id":"H05","name":"Thương binh, liệt sĩ","start":"2027-07-27","end":"2027-07-27"},
+    {"id":"H06","name":"Quốc khánh","start":"2027-09-02","end":"2027-09-05"},
+    {"id":"H07","name":"Ngày Văn hóa Việt Nam","start":"2027-11-24","end":"2027-11-24"}
+  ]
+}
