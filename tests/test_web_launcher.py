@@ -62,8 +62,9 @@ def test_other_application_is_not_mistaken_for_autoshift(monkeypatch, capsys):
         assert "another application" in capsys.readouterr().out
 
 
-def test_port_is_reserved_before_api_startup(monkeypatch):
+def test_port_is_reserved_before_api_startup(monkeypatch, tmp_path, capsys):
     called = []
+    monkeypatch.setattr(run_web, "ROOT", tmp_path)
 
     class Server:
         def __init__(self, config):
@@ -83,3 +84,4 @@ def test_port_is_reserved_before_api_startup(monkeypatch):
     )
     assert run_web.main(["--port", "0"]) == 0
     assert len(called) == 1
+    assert "python setup_web.py" in capsys.readouterr().out

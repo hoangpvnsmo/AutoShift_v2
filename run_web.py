@@ -4,9 +4,12 @@ import argparse
 import errno
 import json
 import os
+from pathlib import Path
 import socket
 from urllib.error import URLError
 from urllib.request import ProxyHandler, build_opener
+
+ROOT = Path(__file__).resolve().parent
 
 
 def running_autoshift(url):
@@ -67,6 +70,12 @@ def main(argv=None):
 
         import uvicorn
 
+        if not (ROOT / "frontend/dist/index.html").is_file():
+            print(
+                "Frontend is not built. Stop with Ctrl+C, run python setup_web.py, "
+                "then start python run_web.py again.",
+                flush=True,
+            )
         port = listener.getsockname()[1]
         print(f"AutoShift: http://{browser_host}:{port}", flush=True)
         config = uvicorn.Config("autoshift_web.api:app", host=args.host, port=port)

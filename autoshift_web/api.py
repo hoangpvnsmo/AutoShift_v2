@@ -11,7 +11,7 @@ import sqlite3
 import time
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt
 
@@ -722,8 +722,29 @@ def create_app(database=None, *, bootstrap=True, run_workers=True):
             return store.all(conn, "SELECT * FROM events ORDER BY id DESC LIMIT 200")
 
     dist = ROOT / "frontend/dist"
-    if dist.is_dir():
+    if (dist / "index.html").is_file():
         app.mount("/", StaticFiles(directory=dist, html=True), name="frontend")
+    else:
+        @app.get("/", response_class=HTMLResponse, include_in_schema=False)
+        def frontend_setup():
+            return HTMLResponse(
+                """<!doctype html>
+<html lang="vi"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiết lập AutoShift</title>
+<style>body{font:16px/1.7 'Segoe UI',sans-serif;max-width:680px;margin:8vh auto;
+padding:24px;color:#203e53}pre{background:#f2f5f9;padding:18px;overflow:auto}
+h1{font-size:26px}code{font-family:Consolas,monospace}</style>
+<h1>Giao diện AutoShift chưa được build</h1>
+<p>Sau khi clone từ Git, cần cài thư viện và build giao diện trên máy này.</p>
+<p>Cài Python 3.12+ và Node.js 22.18+, rồi mở lại Terminal.
+Dừng server bằng <strong>Ctrl+C</strong> và chạy trong thư mục dự án:</p>
+<pre><code>python setup_web.py
+python run_web.py</code></pre>
+<p>Sau đó mở lại địa chỉ web vừa được in trong Terminal.</p>
+</html>""",
+                status_code=503,
+            )
     return app
 
 

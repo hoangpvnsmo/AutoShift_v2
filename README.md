@@ -4,6 +4,23 @@
 http://127.0.0.1:8000. Hướng dẫn sử dụng và vị trí sửa code: [docs/WEB.md](docs/WEB.md).
 Các runner Python bên dưới vẫn chạy độc lập như trước.
 
+Trên máy mới, cài Python 3.12+, Node.js 22.18+ và Git, mở lại Terminal rồi chạy:
+
+```powershell
+git clone https://github.com/hoangpvnsmo/AutoShift_v2.git
+cd AutoShift_v2
+python setup_web.py
+python run_web.py
+```
+
+`frontend/dist` và `node_modules` không nằm trên Git. Cần chạy `setup_web.py`
+trước lần mở web đầu tiên; nếu thiếu giao diện, trang chủ sẽ hướng dẫn thiết lập.
+Sau khi cập nhật code bằng `git pull`, chạy `python setup_web.py --build-only`
+và khởi động lại server để dùng giao diện mới.
+
+CSDL lịch và tài khoản không đi kèm Git. Máy mới tạo dữ liệu riêng; muốn dùng
+tiếp dữ liệu cũ, chuyển bản sao SQLite theo [hướng dẫn](docs/WEB.md).
+
 Bản độc lập, kế thừa rule cứng và phần quản lý dữ liệu của 8.4.11; thay bộ mục tiêu bằng tên thống nhất và dùng chung phép tính. Giải nén vào **thư mục mới**, không chép đè vào thư mục 8.4 để tránh còn các file cũ.
 
 ## Chạy nhanh

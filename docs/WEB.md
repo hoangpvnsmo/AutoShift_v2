@@ -9,6 +9,24 @@ python setup_web.py
 python run_web.py
 ```
 
+Nếu dùng máy mới, cài Git, Python và Node.js trước, mở lại Terminal rồi chạy:
+
+```powershell
+git clone https://github.com/hoangpvnsmo/AutoShift_v2.git
+cd AutoShift_v2
+python setup_web.py
+python run_web.py
+```
+
+Git không chứa `frontend/dist`, `frontend/node_modules` hoặc CSDL đang dùng.
+`setup_web.py` cài thư viện Python, chạy `npm ci` và build giao diện. Nếu mở
+trang chủ mà thấy `404 Not Found` nhưng `/api/health` trả `status: ok`, bản cũ
+đang thiếu giao diện đã build: dừng server, chạy `python setup_web.py`, rồi chạy
+lại `python run_web.py`. Bản mới hiển thị hướng dẫn cài đặt thay cho lỗi 404.
+
+Sau `git pull`, chạy `python setup_web.py --build-only` và khởi động lại server.
+Nếu bản cập nhật thay đổi thư viện Python thì chạy đầy đủ `python setup_web.py`.
+
 Mở **http://127.0.0.1:8000**, tạo tài khoản quản lý ở lần đầu. Sau đó có thể
 bấm `start_web.cmd` để chạy. Bản frontend đã build không cần Node khi vận hành;
 chỉ cần Node khi cài đặt hoặc sửa/build giao diện.

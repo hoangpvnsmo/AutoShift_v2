@@ -135,8 +135,8 @@ function go(page: Page) {
       <div class="auth-copy">
         <span class="eyebrow">KẾ HOẠCH RÕ RÀNG. VẬN HÀNH CHỦ ĐỘNG.</span>
         <h1>
-          <span>Người ta sống theo lịch tuần,</span>
-          <span>anh em mình sống theo lịch ca.</span>
+          <span>Mỗi ca trực bình yên,</span>
+          <span>triệu ánh đèn tỏa sáng.</span>
         </h1>
         <p>
           Lịch năm, đăng ký tháng và lịch chính thức trong một không gian làm
