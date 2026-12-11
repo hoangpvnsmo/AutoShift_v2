@@ -447,35 +447,8 @@ input[type="checkbox"] {
   align-items: center;
   gap: 12px;
 }
-.header-controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-left: auto;
-  flex-shrink: 0;
-}
 .workspace-header.navigation-only {
   display: none;
-}
-.demo-indicator {
-  font-size: 0.79rem;
-  color: #9b762d;
-  background: #fff7e8;
-  padding: 5px 9px;
-  border-radius: 4px;
-}
-.year-select {
-  display: flex;
-  align-items: center;
-  flex-direction: row;
-  gap: 9px;
-  margin: 0;
-  font-size: 0.86rem;
-  color: var(--muted);
-}
-.year-select select {
-  min-height: 31px;
-  padding: 5px 29px 5px 9px;
 }
 .workspace-content {
   padding: 12px 22px 0;
@@ -1553,17 +1526,6 @@ input[type="checkbox"] {
   .workspace-content {
     padding: 12px 10px 0;
   }
-  .header-controls {
-    gap: 9px;
-    order: 1;
-  }
-  .demo-indicator {
-    font-size: 0.69rem;
-    padding: 4px 5px;
-  }
-  .year-select > span {
-    display: none;
-  }
   .eyebrow {
     font-size: 0.66rem;
   }
@@ -1581,8 +1543,6 @@ input[type="checkbox"] {
     padding: 11px 12px;
   }
   .job-banner {
-    order: 2;
-    flex-basis: 100%;
     gap: 7px;
     padding: 4px 8px;
     min-height: 32px;

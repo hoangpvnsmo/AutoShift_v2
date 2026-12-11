@@ -19,15 +19,7 @@ import {
   X,
 } from "lucide-vue-next";
 import { api, ApiError, setCsrf } from "./api";
-import {
-  admin,
-  fail,
-  loadBootstrap,
-  navigate,
-  selectYear,
-  state,
-  toast,
-} from "./state";
+import { admin, fail, loadBootstrap, navigate, state, toast } from "./state";
 import type { Page, User } from "./types";
 import JobMonitor from "./components/JobMonitor.vue";
 const views = {
@@ -59,8 +51,8 @@ const networkError = ref("");
 const authError = ref("");
 const busy = ref(false);
 const mobileMenu = ref(false);
-const showHeaderControls = computed(
-  () => !["personnel", "settings", "overtime", "history"].includes(state.page),
+const showJobMonitor = computed(
+  () => state.page === "monthly" || state.page === "annual",
 );
 const form = reactive({ username: "", password: "", name: "" });
 async function boot() {
@@ -263,7 +255,7 @@ function go(page: Page) {
       <header
         v-if="state.page !== 'schedule'"
         class="workspace-header"
-        :class="{ 'navigation-only': !showHeaderControls }"
+        :class="{ 'navigation-only': !showJobMonitor }"
       >
         <button
           class="icon-button mobile-menu-button"
@@ -272,33 +264,7 @@ function go(page: Page) {
         >
           <Menu :size="21" />
         </button>
-        <JobMonitor
-          v-if="state.page === 'monthly' || state.page === 'annual'"
-        />
-        <div v-if="showHeaderControls" class="header-controls">
-          <span
-            v-if="state.years.find((y) => y.year === state.year)?.demo"
-            class="demo-indicator"
-            >Dữ liệu mẫu</span
-          ><label class="year-select"
-            ><span>Năm</span
-            ><select
-              :value="state.year"
-              @change="
-                selectYear(Number(($event.target as HTMLSelectElement).value))
-              "
-              aria-label="Chọn năm"
-            >
-              <option
-                v-for="year in state.years"
-                :key="year.year"
-                :value="year.year"
-              >
-                {{ year.year }}
-              </option>
-            </select></label
-          >
-        </div>
+        <JobMonitor v-if="showJobMonitor" />
       </header>
       <div class="workspace-content">
         <component
